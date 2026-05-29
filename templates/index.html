@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Predictor</title>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+        }
+
+        .container{
+            width: 400px;
+            background: white;
+
+            padding: 40px;
+
+            border-radius: 20px;
+
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+
+            text-align: center;
+        }
+
+        h1{
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .input-box{
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-box label{
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .input-box input{
+            width: 100%;
+            padding: 12px;
+
+            border: 2px solid #ddd;
+            border-radius: 10px;
+
+            outline: none;
+
+            transition: 0.3s;
+        }
+
+        .input-box input:focus{
+            border-color: #4facfe;
+        }
+
+        button{
+            width: 100%;
+            padding: 12px;
+
+            border: none;
+            border-radius: 10px;
+
+            background: #4facfe;
+            color: white;
+
+            font-size: 16px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        button:hover{
+            background: #00c6fb;
+            transform: scale(1.03);
+        }
+
+        .result{
+            margin-top: 25px;
+
+            font-size: 24px;
+            font-weight: bold;
+
+            color: #333;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Placement Predictor</h1>
+
+        <form action="/predict" method="POST">
+
+            <div class="input-box">
+                <label>Enter CGPA</label>
+                <input type="text" name="cgpa" placeholder="Enter CGPA" required>
+            </div>
+
+            <div class="input-box">
+                <label>Enter IQ</label>
+                <input type="text" name="iq" placeholder="Enter IQ" required>
+            </div>
+
+            <button type="submit">
+                Predict Placement
+            </button>
+
+        </form>
+
+        <div class="result">
+            {{ prediction_text }}
+        </div>
+
+    </div>
+
+</body>
+
+</html>
